@@ -76,7 +76,7 @@ src/
    └─ actions/                     # Server Actions
 supabase/migrations/0001_init.sql  # Esquema, RLS, Storage, grants
 supabase/migrations/0002_gemini_provider.sql  # Gemini como proveedor por defecto
-vercel.json                        # Cron horario de automatizaciones
+vercel.json                        # Cron de automatizaciones (diario; horario con Vercel Pro)
 ```
 
 ## 3. Funcionalidades
@@ -155,7 +155,7 @@ Spotify Developer Dashboard → crea una app, redirect URI `{NEXT_PUBLIC_APP_URL
 
 ### Despliegue en Vercel
 1. Importa el repositorio en Vercel y añade las variables de entorno (con `NEXT_PUBLIC_APP_URL` = tu dominio).
-2. `vercel.json` registra un cron cada hora para `/api/cron/automations` (Vercel envía `CRON_SECRET` automáticamente). En el plan Hobby los crons sólo pueden ser diarios: cambia el `schedule` a `0 7 * * *` o usa un plan Pro.
+2. `vercel.json` registra un cron diario (07:00 UTC) para `/api/cron/automations`, compatible con el plan Hobby (Vercel envía `CRON_SECRET` automáticamente). Con un plan Pro cambia el `schedule` a `0 * * * *` para que las automatizaciones horarias se ejecuten cada hora.
 3. Actualiza las redirect URIs de Supabase, Google y Spotify con el dominio de producción.
 
 ## 6. Scripts
