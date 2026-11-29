@@ -73,6 +73,7 @@ export default async function IntegrationsPage({ searchParams }: PageProps<"/int
           <div className="mt-3 flex flex-wrap gap-2 text-sm">
             <span className={cfg.anthropic ? "text-success" : "text-subtle"}>● Anthropic Claude {cfg.anthropic ? "configurado" : "— ANTHROPIC_API_KEY"}</span>
             <span className={cfg.openai ? "text-success" : "text-subtle"}>● OpenAI {cfg.openai ? "configurado" : "— OPENAI_API_KEY"}</span>
+            <span className={cfg.gemini ? "text-success" : "text-subtle"}>● Google Gemini {cfg.gemini ? "configurado" : "— GEMINI_API_KEY"}</span>
           </div>
         </div>
       </div>

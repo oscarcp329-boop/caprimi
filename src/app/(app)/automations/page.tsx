@@ -27,7 +27,7 @@ export default async function AutomationsPage() {
         {!cfg.serviceRole && (
           <ConfigNotice title="Requiere SUPABASE_SERVICE_ROLE_KEY">Las ejecuciones se registran desde el servidor con el service role.</ConfigNotice>
         )}
-        {!(cfg.anthropic || cfg.openai) && <ConfigNotice title="Requiere una API de IA">Configura ANTHROPIC_API_KEY u OPENAI_API_KEY.</ConfigNotice>}
+        {!(cfg.anthropic || cfg.openai || cfg.gemini) && <ConfigNotice title="Requiere una API de IA">Configura ANTHROPIC_API_KEY, OPENAI_API_KEY o GEMINI_API_KEY.</ConfigNotice>}
       </div>
       <AutomationsManager automations={(automations ?? []) as Automation[]} runs={(runs ?? []) as AutomationRun[]} projects={projects ?? []} />
     </div>

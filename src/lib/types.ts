@@ -5,7 +5,7 @@ export type TaskStatus = "todo" | "in_progress" | "done";
 export type TaskPriority = "low" | "medium" | "high" | "urgent";
 export type DocumentKind = "note" | "document" | "report" | "plan" | "summary";
 export type MemoryCategory = "preference" | "fact" | "context" | "goal";
-export type ProviderId = "anthropic" | "openai";
+export type ProviderId = "anthropic" | "openai" | "gemini";
 export type IntegrationProvider = "google" | "spotify";
 export type Frequency = "hourly" | "daily" | "weekly";
 

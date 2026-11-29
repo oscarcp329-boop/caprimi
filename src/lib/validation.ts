@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 export const uuid = z.string().uuid();
-export const providerSchema = z.enum(["anthropic", "openai"]);
+export const providerSchema = z.enum(["anthropic", "openai", "gemini"]);
 
 export const chatRequestSchema = z.object({
   conversationId: uuid.nullish(),

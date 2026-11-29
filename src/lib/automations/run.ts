@@ -19,8 +19,8 @@ export async function executeAutomation(db: SupabaseClient, automation: Automati
 
   const cfg = configStatus();
   let provider = (profile?.default_provider ?? "anthropic") as ProviderId;
-  if (!cfg[provider]) provider = cfg.anthropic ? "anthropic" : "openai";
-  if (!cfg[provider]) throw new Error("No hay ningún proveedor de IA configurado (ANTHROPIC_API_KEY u OPENAI_API_KEY).");
+  if (!cfg[provider]) provider = (["anthropic", "openai", "gemini"] as const).find((p) => cfg[p]) ?? provider;
+  if (!cfg[provider]) throw new Error("No hay ningún proveedor de IA configurado (ANTHROPIC_API_KEY, OPENAI_API_KEY o GEMINI_API_KEY).");
   const model = resolveModel(provider, profile?.default_model);
 
   const { data: run, error: runErr } = await db

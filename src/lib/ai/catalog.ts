@@ -17,9 +17,15 @@ export function getCatalog(): ProviderCatalog[] {
     .map((m) => m.trim())
     .filter(Boolean)
     .map((id) => ({ id, label: id, description: "Modelo de OpenAI" }));
+  const geminiModels = (env.geminiModels() ?? "gemini-2.5-flash,gemini-2.5-pro")
+    .split(",")
+    .map((m) => m.trim())
+    .filter(Boolean)
+    .map((id) => ({ id, label: id, description: "Modelo de Google Gemini" }));
   return [
     { id: "anthropic", label: "Anthropic Claude", configured: Boolean(env.anthropicKey()), models: ANTHROPIC_MODELS },
     { id: "openai", label: "OpenAI", configured: Boolean(env.openaiKey()), models: openaiModels },
+    { id: "gemini", label: "Google Gemini", configured: Boolean(env.geminiKey()), models: geminiModels },
   ];
 }
 

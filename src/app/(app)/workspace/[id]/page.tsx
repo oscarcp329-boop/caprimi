@@ -30,7 +30,7 @@ export default async function DocumentPage({ params }: PageProps<"/workspace/[id
       projects={projects ?? []}
       sourceDocs={docs ?? []}
       sourceFiles={files ?? []}
-      aiConfigured={cfg.anthropic || cfg.openai}
+      aiConfigured={cfg.anthropic || cfg.openai || cfg.gemini}
     />
   );
 }

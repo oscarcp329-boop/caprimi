@@ -264,7 +264,8 @@ export function ChatView(props: Props) {
               <div className="mt-5 rounded-xl border border-warning/25 bg-warning/5 px-4 py-3 text-left text-sm">
                 <p className="font-medium text-warning">Requiere configurar una API de IA</p>
                 <p className="mt-1 text-muted">
-                  Añade <code className="font-mono">ANTHROPIC_API_KEY</code> u <code className="font-mono">OPENAI_API_KEY</code> en las variables de entorno del servidor.
+                  Añade <code className="font-mono">ANTHROPIC_API_KEY</code>, <code className="font-mono">OPENAI_API_KEY</code> o{" "}
+                  <code className="font-mono">GEMINI_API_KEY</code> en las variables de entorno del servidor.
                 </p>
               </div>
             )}

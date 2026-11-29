@@ -17,9 +17,11 @@ export const ANTHROPIC_MODELS: ModelOption[] = [
 export const DEFAULT_MODEL: Record<ProviderId, string> = {
   anthropic: "claude-opus-5-5",
   openai: "gpt-5",
+  gemini: "gemini-2.5-flash",
 };
 
 export const PROVIDER_LABEL: Record<ProviderId, string> = {
   anthropic: "Anthropic",
   openai: "OpenAI",
+  gemini: "Google Gemini",
 };

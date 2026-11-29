@@ -2,7 +2,7 @@
 
 Capri es una aplicación web de asistente personal con IA: chat con contexto por proyecto, gestión de proyectos y tareas, un *AI Workspace* para generar documentos, memoria persistente editable, automatizaciones programadas e integraciones OAuth reales (Google Calendar, Gmail, Drive y Spotify).
 
-Stack: **Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Supabase (Postgres, Auth, Storage, RLS) · Anthropic Claude / OpenAI · OAuth 2.0 · Vercel**.
+Stack: **Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Supabase (Postgres, Auth, Storage, RLS) · Anthropic Claude / OpenAI / Google Gemini · OAuth 2.0 · Vercel**.
 
 ---
 
@@ -18,7 +18,7 @@ Stack: **Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Supabase (P
  │ Server Actions ....... CRUD validado con Zod (proyectos, tareas, memoria…)
  │ Route Handlers /api .. chat, archivos, workspace, OAuth, aprobaciones, cron
  │
- │ lib/ai ─ agent.ts ──► providers/{anthropic,openai}.ts  (bucle de herramientas)
+ │ lib/ai ─ agent.ts ──► providers/{anthropic,openai,gemini}.ts  (bucle de herramientas)
  │        ├ context.ts   (prompt de sistema: memoria + contexto del proyecto)
  │        └ tools/       (registro de herramientas + ejecutor con permisos)
  │ lib/integrations ─ OAuth, tokens cifrados AES-256-GCM, Google y Spotify
@@ -26,7 +26,7 @@ Stack: **Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · Supabase (P
  └──────────────────────────────────────────────────────────────────────────
    │                         │                              │
    ▼                         ▼                              ▼
- Supabase (Postgres+RLS,   Anthropic / OpenAI APIs      Google / Spotify APIs
+ Supabase (Postgres+RLS,   Anthropic/OpenAI/Gemini      Google / Spotify APIs
  Auth, Storage privado)    (sólo desde el servidor)     (tokens sólo en servidor)
 ```
 
@@ -75,6 +75,7 @@ src/
    ├─ files/                       # extracción PDF/DOCX/TXT + validación por magic bytes
    └─ actions/                     # Server Actions
 supabase/migrations/0001_init.sql  # Esquema, RLS, Storage, grants
+supabase/migrations/0002_gemini_provider.sql  # Gemini como proveedor por defecto
 vercel.json                        # Cron horario de automatizaciones
 ```
 
@@ -82,7 +83,7 @@ vercel.json                        # Cron horario de automatizaciones
 
 | Módulo | Qué hace |
 |---|---|
-| **AI Chat** | Streaming, historial, conversaciones por proyecto, selector de modelo (Claude Opus/Sonnet/Haiku 5.5, Fable 5.2, OpenAI), razonamiento resumido plegable, adjuntos PDF/DOCX/TXT/MD/CSV/imágenes (arrastrar, pegar o seleccionar). Los PDF se envían nativamente a Claude; para OpenAI se usa el texto extraído. |
+| **AI Chat** | Streaming, historial, conversaciones por proyecto, selector de modelo (Claude Opus/Sonnet/Haiku 5.5, Fable 5.2, OpenAI y Google Gemini), razonamiento resumido plegable, adjuntos PDF/DOCX/TXT/MD/CSV/imágenes (arrastrar, pegar o seleccionar). Los PDF se envían nativamente a Claude y Gemini; para OpenAI se usa el texto extraído. |
 | **Herramientas de la IA** | Consultar/crear/actualizar tareas, listar proyectos, guardar memoria, crear documentos, leer archivos y documentos; Calendar (ver/crear), Gmail (buscar/enviar), Drive (buscar/leer), Spotify (ver/buscar/controlar). |
 | **Proyectos** | Crear/editar/eliminar, estado y color, tablero de tareas (por hacer / en curso / hecha) con prioridades y fechas, métricas (progreso, vencidas), notas y documentos, archivos y conversaciones del proyecto. |
 | **AI Workspace** | Editor Markdown con autoguardado y vista previa; acciones IA: redactar, resumir, generar tablas, analizar, plan de trabajo, ideas, informe, mejorar texto; usa documentos y archivos como fuentes; exportar `.md`. |
@@ -118,7 +119,7 @@ cp .env.example .env.local        # rellena las variables
 ```
 
 **Base de datos** — elige una opción:
-- Supabase cloud: copia `supabase/migrations/0001_init.sql` en el *SQL Editor* y ejecútalo (o `npx supabase link` + `npx supabase db push`).
+- Supabase cloud: ejecuta en orden los archivos de `supabase/migrations/` en el *SQL Editor* (o `npx supabase link` + `npx supabase db push`).
 - Local con Docker: `npm run db:start` aplica la migración y muestra URL y claves.
 
 En Supabase → *Authentication → URL Configuration* añade `http://localhost:3000/auth/callback` (y tu dominio de producción) a las *Redirect URLs*.
@@ -134,8 +135,9 @@ npm run dev                       # http://localhost:3000
 | `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Sí | Auth y datos con RLS |
 | `SUPABASE_SERVICE_ROLE_KEY` | Para integraciones y automatizaciones | Tokens OAuth, cron |
 | `ENCRYPTION_KEY` | Para integraciones | `openssl rand -base64 48` |
-| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` | Al menos una | Chat, Workspace, automatizaciones |
+| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` / `GEMINI_API_KEY` | Al menos una | Chat, Workspace, automatizaciones |
 | `OPENAI_MODELS` | No | Lista de modelos OpenAI (por defecto `gpt-5`) |
+| `GEMINI_MODELS` | No | Lista de modelos Gemini (por defecto `gemini-2.5-flash,gemini-2.5-pro`). Clave gratuita en https://aistudio.google.com/apikey |
 | `ANTHROPIC_BASE_URL` | No | Gateway/proxy compatible con la API de Anthropic |
 | `NEXT_PUBLIC_APP_URL` | Sí en producción | Construye las redirect URI de OAuth |
 | `CRON_SECRET` | Para automatizaciones programadas | Protege el endpoint de cron |

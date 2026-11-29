@@ -11,6 +11,7 @@ const ITEMS = [
   { key: "encryption", label: "Clave de cifrado de tokens", vars: "ENCRYPTION_KEY", required: false },
   { key: "anthropic", label: "Anthropic Claude", vars: "ANTHROPIC_API_KEY", required: false },
   { key: "openai", label: "OpenAI", vars: "OPENAI_API_KEY", required: false },
+  { key: "gemini", label: "Google Gemini", vars: "GEMINI_API_KEY", required: false },
   { key: "google", label: "Google (Calendar, Gmail, Drive)", vars: "GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET", required: false },
   { key: "spotify", label: "Spotify", vars: "SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET", required: false },
   { key: "cron", label: "Automatizaciones programadas", vars: "CRON_SECRET", required: false },

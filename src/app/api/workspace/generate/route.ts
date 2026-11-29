@@ -37,7 +37,7 @@ export async function POST(request: Request) {
   let provider = (profile?.default_provider ?? "anthropic") as ProviderId;
   if (!catalog.find((c) => c.id === provider)?.configured) provider = catalog.find((c) => c.configured)?.id ?? provider;
   if (!catalog.find((c) => c.id === provider)?.configured) {
-    return Response.json({ error: "Configura ANTHROPIC_API_KEY u OPENAI_API_KEY para usar el Workspace.", code: "provider_not_configured" }, { status: 400 });
+    return Response.json({ error: "Configura ANTHROPIC_API_KEY, OPENAI_API_KEY o GEMINI_API_KEY para usar el Workspace.", code: "provider_not_configured" }, { status: 400 });
   }
   const model = resolveModel(provider, profile?.default_model);
 

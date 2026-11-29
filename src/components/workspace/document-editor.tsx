@@ -238,7 +238,7 @@ export function DocumentEditor({ doc, projects, sourceDocs, sourceFiles, aiConfi
         <div className="space-y-4 p-4">
           {!aiConfigured && (
             <p className="rounded-lg border border-warning/25 bg-warning/5 p-3 text-xs text-warning">
-              Requiere configurar ANTHROPIC_API_KEY u OPENAI_API_KEY en el servidor.
+              Requiere configurar ANTHROPIC_API_KEY, OPENAI_API_KEY o GEMINI_API_KEY en el servidor.
             </p>
           )}
           <div className="grid grid-cols-2 gap-1.5">
