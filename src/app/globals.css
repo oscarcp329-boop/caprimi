@@ -1,26 +1,136 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Tokens — dark por defecto (estilo Linear) */
+:root,
+[data-theme="dark"] {
+  --bg: #0b0b0f;
+  --bg-elev: #111116;
+  --bg-panel: #15151c;
+  --bg-hover: #1c1c25;
+  --bg-active: #23232e;
+  --border: #23232d;
+  --border-strong: #31313d;
+  --fg: #ededf2;
+  --fg-muted: #9b9bab;
+  --fg-subtle: #6b6b7b;
+  --accent: #7c6cff;
+  --accent-hover: #8f82ff;
+  --accent-soft: rgb(124 108 255 / 0.14);
+  --success: #3ecf8e;
+  --warning: #f5a524;
+  --danger: #f2555a;
+  --ring: rgb(124 108 255 / 0.45);
+  --shadow: 0 8px 30px rgb(0 0 0 / 0.45);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #fbfbfc;
+  --bg-elev: #ffffff;
+  --bg-panel: #f5f5f7;
+  --bg-hover: #efeff3;
+  --bg-active: #e7e7ee;
+  --border: #e6e6ec;
+  --border-strong: #d6d6df;
+  --fg: #16161d;
+  --fg-muted: #5e5e6e;
+  --fg-subtle: #8a8a99;
+  --accent: #5b4cf0;
+  --accent-hover: #4d3ee6;
+  --accent-soft: rgb(91 76 240 / 0.1);
+  --success: #18a36a;
+  --warning: #c47f0a;
+  --danger: #d93a40;
+  --ring: rgb(91 76 240 / 0.35);
+  --shadow: 0 8px 30px rgb(20 20 40 / 0.08);
+  color-scheme: light;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-bg: var(--bg);
+  --color-elev: var(--bg-elev);
+  --color-panel: var(--bg-panel);
+  --color-hover: var(--bg-hover);
+  --color-active: var(--bg-active);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-fg: var(--fg);
+  --color-muted: var(--fg-muted);
+  --color-subtle: var(--fg-subtle);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --animate-fade-in: fade-in 0.25s ease-out both;
+  --animate-slide-up: slide-up 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-pulse-soft: pulse-soft 1.6s ease-in-out infinite;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes slide-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 0.35; }
+    50% { opacity: 1; }
   }
 }
 
+html,
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--fg);
 }
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
+/* Markdown */
+.prose-capri {
+  line-height: 1.7;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}
+.prose-capri > * + * { margin-top: 0.75em; }
+.prose-capri h1 { font-size: 1.5rem; font-weight: 650; letter-spacing: -0.02em; margin-top: 1.2em; }
+.prose-capri h2 { font-size: 1.2rem; font-weight: 620; letter-spacing: -0.01em; margin-top: 1.2em; }
+.prose-capri h3 { font-size: 1.05rem; font-weight: 600; margin-top: 1em; }
+.prose-capri ul { list-style: disc; padding-left: 1.3em; }
+.prose-capri ol { list-style: decimal; padding-left: 1.3em; }
+.prose-capri li + li { margin-top: 0.25em; }
+.prose-capri a { color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.prose-capri strong { font-weight: 620; }
+.prose-capri blockquote { border-left: 2px solid var(--border-strong); padding-left: 1em; color: var(--fg-muted); }
+.prose-capri code { font-family: var(--font-mono); font-size: 0.85em; background: var(--bg-hover); padding: 0.15em 0.35em; border-radius: 5px; }
+.prose-capri pre { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 10px; padding: 0.9em 1em; overflow-x: auto; }
+.prose-capri pre code { background: none; padding: 0; }
+.prose-capri table { width: 100%; border-collapse: collapse; font-size: 0.875rem; display: block; overflow-x: auto; }
+.prose-capri th, .prose-capri td { border: 1px solid var(--border); padding: 0.45em 0.7em; text-align: left; }
+.prose-capri th { background: var(--bg-panel); font-weight: 600; }
+.prose-capri hr { border-color: var(--border); }
